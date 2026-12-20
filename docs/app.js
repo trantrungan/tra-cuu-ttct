@@ -768,22 +768,6 @@ function refreshOrder() {
   document.querySelectorAll('#calcList .citem').forEach(c => { $('.tn', c).textContent = 'T' + ord.get(+c.dataset.k); });
 }
 
-/* ================= sáng / tối ================= */
-function applyTheme(mode, save) {
-  const d = document.documentElement;
-  d.dataset.theme = mode;
-  d.dataset.mode = mode;
-  if (save) { try { localStorage.setItem('ttct-theme', mode); } catch { /* bỏ qua */ } }
-  $('#themeBtn').setAttribute('aria-label', mode === 'dark' ? 'Chuyển sang giao diện sáng' : 'Chuyển sang giao diện tối');
-  document.querySelector('meta[name=theme-color]').content = mode === 'dark' ? '#171c26' : '#f2f1ec';
-}
-const savedTheme = () => { try { return localStorage.getItem('ttct-theme'); } catch { return null; } };
-function initTheme() {
-  const d = document.documentElement;
-  applyTheme(savedTheme() === 'dark' ? 'dark' : 'light', false);   // mặc định nền trắng
-  $('#themeBtn').addEventListener('click', () => applyTheme(d.dataset.mode === 'dark' ? 'light' : 'dark', true));
-}
-
 function initContact() {
   const b = $('#copyMail');
   if (b) b.addEventListener('click', () => copy('trantrungan13@gmail.com'));
@@ -791,7 +775,6 @@ function initContact() {
 
 /* ================= khởi động ================= */
 (async function init() {
-  initTheme();
   initContact();
   saveCalc();
   bind();
