@@ -1,37 +1,43 @@
-/* Giao diện: nền trắng, màu nhấn xanh pastel, bố cục phẳng, chỉ một bản sáng.
-   Không quầng sáng, không viền chạy, không làn sáng — chỉ dùng viền mảnh,
-   nền nhạt và màu chữ để phân tầng thông tin. Chuyển động giữ ở mức tối thiểu
-   để đọc trên máy cấu hình thấp và máy chiếu phòng họp vẫn nhẹ.
+/* Giao diện: nền Tallow #e9e5dc, màu nhấn xanh Plume #96b5d1, bố cục phẳng,
+   chỉ một bản sáng. Không quầng sáng, không viền chạy, không làn sáng — chỉ
+   dùng viền mảnh, nền nhạt và màu chữ để phân tầng thông tin. Chuyển động giữ
+   ở mức tối thiểu để đọc trên máy cấu hình thấp và máy chiếu phòng họp vẫn nhẹ.
 
-   Hai sắc độ của cùng một màu: --pastel #b5c7eb dùng để tô nền, --accent đậm
-   hơn dùng cho chữ và nút, vì chữ pastel trên nền trắng đọc không ra. */
+   Nền be ấm thay cho nền trắng để đỡ chói khi đọc lâu. Thẻ nội dung sáng hơn
+   nền một bậc, không dùng trắng tinh.
+
+   Ba sắc độ của cùng một màu xanh: --pastel #96b5d1 (Plume) để tô nền,
+   --on-pastel để viết chữ lên chính nền đó, và --accent đậm hơn cho chữ và
+   nút trên nền be — vì chữ Plume đặt thẳng lên nền Tallow đọc không ra. */
 
 :root {
-  --bg: #ffffff;
-  --bg-deep: #ffffff;
-  --surface: #ffffff;
-  --surface-solid: #ffffff;
-  --surface-2: #f4f7fd;
-  --text: #1f2633;
-  --muted: #5f6b80;
-  --line: #d4dced;
-  --line-soft: #e6ecf7;
-  --pastel: #b5c7eb;
-  --pastel-deep: #9db4e2;
-  --accent: #3f5f9e;
-  --accent-strong: #2f4a80;
+  --bg: #e9e5dc;
+  --bg-deep: #e3dfd5;
+  --surface: #f5f3ee;
+  --surface-solid: #faf8f4;
+  --surface-2: #efebe2;
+  --text: #2a2a27;
+  --muted: #5c5a52;
+  --line: #d2ccbe;
+  --line-soft: #ded8cb;
+  --pastel: #96b5d1;
+  --pastel-deep: #7ea2c4;
+  --pastel-soft: #dde7f0;
+  --on-pastel: #1e3f5a;
+  --accent: #31628a;
+  --accent-strong: #244b6b;
   --on-accent: #ffffff;
-  --accent-soft: #e8eefa;
+  --accent-soft: #e2eaf2;
   --shadow: none;
   --lift: none;
-  --acc-1: #3f5f9e;
-  --acc-2: #4a7c8c;
-  --acc-3: #6b6aa8;
-  --acc-4: #4e86b0;
-  --warn: #8a6a2a;
-  --warn-soft: #fbf5e8;
-  --danger: #a3485c;
-  --mark: #cfdcf6;
+  --acc-1: #31628a;
+  --acc-2: #3e7070;
+  --acc-3: #8a6428;
+  --acc-4: #63578c;
+  --warn: #8a6428;
+  --warn-soft: #f2ead9;
+  --danger: #9c4455;
+  --mark: #cfdeec;
   color-scheme: light;
   --radius: 8px;
   --font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -72,7 +78,7 @@ h1, h2, h3, h4 { line-height: 1.3; margin: 0; }
 .brand .logo {
   flex: none; width: 40px; height: 40px; border-radius: 6px;
   display: grid; place-items: center;
-  font: 700 21px/1 var(--mono); color: var(--accent-strong);
+  font: 700 21px/1 var(--mono); color: var(--on-pastel);
   background: var(--pastel);
 }
 .brand .kicker {
@@ -93,7 +99,7 @@ h1, h2, h3, h4 { line-height: 1.3; margin: 0; }
   padding: 8px 12px; border-radius: 6px; font-size: 15px; white-space: nowrap;
 }
 .tabs a:hover { color: var(--accent); background: var(--surface-2); }
-.tabs a.active { color: var(--accent-strong); background: var(--pastel); font-weight: 600; }
+.tabs a.active { color: var(--on-pastel); background: var(--pastel); font-weight: 600; }
 .tabs svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .badge {
   min-width: 20px; height: 20px; padding: 0 6px; border-radius: 10px;
@@ -316,7 +322,7 @@ a.plain:hover { text-decoration: underline; text-decoration-color: var(--line); 
   display: grid; grid-template-columns: auto 1fr auto; gap: 6px 12px; align-items: start;
 }
 .citem .tn {
-  font: 700 13px/1 var(--mono); color: var(--accent-strong); min-width: 34px; text-align: center;
+  font: 700 13px/1 var(--mono); color: var(--on-pastel); min-width: 34px; text-align: center;
   background: var(--pastel); border-radius: 5px; padding: 7px 4px; margin-top: 1px;
 }
 .citem .name { min-width: 0; }
@@ -367,7 +373,7 @@ a.plain:hover { text-decoration: underline; text-decoration-color: var(--line); 
 /* mẫu kết luận giám định: trình bày như một đoạn trích văn bản để đọc lại trước khi chép */
 .ket-luan {
   margin-top: 14px; padding: 12px 14px;
-  background: var(--surface-2); border: 1px solid var(--line-soft);
+  background: var(--pastel-soft); border: 1px solid var(--line-soft);
   border-left: 3px solid var(--accent); border-radius: var(--radius);
 }
 .ket-luan-nhan {
