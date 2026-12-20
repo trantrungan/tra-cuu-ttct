@@ -327,10 +327,6 @@ function renderHome(bangs, tips) {
   const rated = D.items.filter(x => x.lo !== undefined).length.toLocaleString('vi-VN');
   const tipHTML = tips ? `
     <section class="hero">
-      <div class="hero-sweep"></div>
-      <div class="hero-sweep s2"></div>
-      <div class="hero-sweep s3"></div>
-      <p class="typewriter">&gt; Ứng dụng đã sẵn sàng...</p>
       <h2>Tra tính <span class="neon">% TTCT</span></h2>
       <p class="hero-desc">Toàn văn các Bảng tỷ lệ % tổn thương cơ thể của Thông tư 22/2019/TT-BYT đã đối chiếu với bản gốc, kèm bộ tính cộng lùi theo Điều 4.</p>
       <div class="stats">
@@ -554,8 +550,12 @@ function renderResult() {
         <tbody>${rows}</tbody>
         <tfoot><tr><td></td><td colspan="3">Tổng tỷ lệ % TTCT, làm tròn thành số nguyên</td><td class="num">${final}%</td></tr></tfoot>
       </table></div>
+      <div class="ket-luan">
+        <p class="ket-luan-nhan">Mẫu kết luận</p>
+        <p class="ket-luan-van">${esc(ketLuanText())}</p>
+      </div>
       <div class="actions">
-        <button type="button" class="btn" id="copyCalc">Sao chép cách tính</button>
+        <button type="button" class="btn" id="copyKetLuan">Kết luận</button>
         <button type="button" class="btn ghost" id="printCalc">In</button>
       </div>
       <div class="fine">
@@ -565,17 +565,35 @@ function renderResult() {
       </div>
     </div>`;
 }
-function calcText() {
-  const { steps, sum, final } = compute();
-  const lines = ['Tổng hợp tỷ lệ % TTCT theo phương pháp cộng (Điều 4 Thông tư 22/2019/TT-BYT):'];
-  for (const s of steps) {
-    const nm = s.it.name || '(chưa đặt tên)';
-    const f = s.it.f !== '1' ? ` (${num(+s.it.v)}% × ${num(+s.it.f)})` : '';
-    const calc = s.n === 1 ? `T1 = ${fix2(s.t)}%` : `T${s.n} = (100 − ${fix2(10000 - s.before)}) × ${num(s.e / 100)}/100 = ${fix2(s.t)}%`;
-    lines.push(`- ${nm}: ${num(s.e / 100)}%${f} → ${calc}`);
-  }
-  lines.push(`Tổng tỷ lệ % TTCT = ${steps.map(s => fix2(s.t) + '%').join(' + ')} = ${fix2(sum)}%, làm tròn ${final}%.`);
-  return lines.join('\n');
+/* Đọc số thành chữ, dùng cho phần trong ngoặc của kết luận.
+   Tổng tỷ lệ % TTCT luôn nhỏ hơn 100 (Điều 3 khoản 1) nên chỉ cần tới hàng chục,
+   vẫn để sẵn trường hợp 100 phòng khi nhập tay. */
+const DON_VI = ['không', 'một', 'hai', 'ba', 'bốn', 'năm', 'sáu', 'bảy', 'tám', 'chín'];
+function docSo(n) {
+  n = Math.round(n);
+  if (n < 0) return '';
+  if (n >= 100) return 'một trăm';
+  if (n < 10) return DON_VI[n];
+  const chuc = Math.floor(n / 10), dv = n % 10;
+  if (chuc === 1) return dv === 0 ? 'mười' : `mười ${dv === 5 ? 'lăm' : DON_VI[dv]}`;
+  let s = `${DON_VI[chuc]} mươi`;
+  if (dv === 1) s += ' mốt';
+  else if (dv === 4) s += ' tư';
+  else if (dv === 5) s += ' lăm';
+  else if (dv > 0) s += ` ${DON_VI[dv]}`;
+  return s;
+}
+
+/* Mẫu kết luận giám định. Chỗ họ tên để trống bằng dấu chấm lửng cho người
+   giám định tự điền, vì app không giữ thông tin cá nhân của người được giám định. */
+function ketLuanText() {
+  const { final } = compute();
+  return 'Căn cứ Thông tư số 22/2019/TT-BYT, ngày 28/8/2019 của Bộ Y tế quy định '
+    + 'về tỷ lệ phần trăm tổn thương cơ thể sử dụng trong giám định pháp y, '
+    + 'giám định pháp y tâm thần, xác định tỷ lệ phần trăm tổn thương cơ thể của '
+    + '……………………… tại thời điểm giám định là '
+    + `${final}% (${docSo(final)} phần trăm), `
+    + 'áp dụng theo phương pháp cộng tại Thông tư.';
 }
 async function copy(text) {
   try { await navigator.clipboard.writeText(text); }
@@ -674,7 +692,7 @@ function bind() {
   $('#fReset').addEventListener('click', () => { Object.assign(S, { b: '', c: '', min: '', max: '', r: false }); syncControls(); writeHash(); renderSearch(); });
 
   document.addEventListener('click', e => {
-    const el = e.target.closest('[data-add],[data-chap],[data-item],[data-grid-add],#more,#copyCalc,#printCalc');
+    const el = e.target.closest('[data-add],[data-chap],[data-item],[data-grid-add],#more,#copyKetLuan,#printCalc');
     if (!el) return;
     if (el.dataset.add) { addItem(+el.dataset.add); return; }
     if (el.dataset.chap) {
@@ -691,7 +709,7 @@ function bind() {
       return;
     }
     if (el.id === 'more') { S.limit += 100; renderSearch(); return; }
-    if (el.id === 'copyCalc') { copy(calcText()); return; }
+    if (el.id === 'copyKetLuan') { copy(ketLuanText()); return; }
     if (el.id === 'printCalc') { window.print(); }
   });
   document.addEventListener('change', e => {
@@ -762,7 +780,7 @@ function applyTheme(mode, save) {
 const savedTheme = () => { try { return localStorage.getItem('ttct-theme'); } catch { return null; } };
 function initTheme() {
   const d = document.documentElement;
-  applyTheme(savedTheme() === 'light' ? 'light' : 'dark', false);   // mặc định tối
+  applyTheme(savedTheme() === 'dark' ? 'dark' : 'light', false);   // mặc định nền trắng
   $('#themeBtn').addEventListener('click', () => applyTheme(d.dataset.mode === 'dark' ? 'light' : 'dark', true));
 }
 
@@ -771,28 +789,10 @@ function initContact() {
   if (b) b.addEventListener('click', () => copy('trantrungan13@gmail.com'));
 }
 
-/* Tổng lượt truy cập, lấy thẳng từ GoatCounter nên luôn khớp với bảng số liệu.
-   Không có mạng hoặc bị trình chặn quảng cáo chặn thì giấu luôn dòng này,
-   thà không hiện còn hơn hiện một con số sai hoặc một dấu gạch treo mãi. */
-async function initVisits() {
-  const box = $('#visits'), num = $('#visitsNum');
-  if (!box || !num) return;
-  try {
-    const res = await fetch('https://tracuuttct.goatcounter.com/counter/TOTAL.json');
-    if (!res.ok) return;
-    const data = await res.json();
-    const n = parseInt(String(data.count ?? '').replace(/\D/g, ''), 10);
-    if (!Number.isFinite(n) || n <= 0) return;
-    num.textContent = n.toLocaleString('vi-VN');
-    box.hidden = false;
-  } catch { /* bỏ qua, không hiện gì */ }
-}
-
 /* ================= khởi động ================= */
 (async function init() {
   initTheme();
   initContact();
-  initVisits();
   saveCalc();
   bind();
   try {

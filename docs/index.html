@@ -6,15 +6,15 @@
 <title>Tra tính TTCT</title>
 <meta name="author" content="Trần Trung An">
 <meta name="description" content="Tra cứu tỷ lệ phần trăm tổn thương cơ thể theo Thông tư 22/2019/TT-BYT và tính tổng tỷ lệ theo phương pháp cộng lùi.">
-<meta name="theme-color" content="#171c26">
+<meta name="theme-color" content="#ffffff">
 <script>
   // áp dụng giao diện sáng/tối đã chọn trước khi trang hiển thị, tránh nháy màu
   (function () {
     var t = null;
     try { t = localStorage.getItem('ttct-theme'); } catch (e) {}
     var d = document.documentElement;
-    // mặc định là giao diện tối, trừ khi người dùng đã tự chọn sáng
-    if (t !== 'light') t = 'dark';
+    // mặc định là giao diện sáng nền trắng, trừ khi người dùng đã tự chọn tối
+    if (t !== 'dark') t = 'light';
     d.dataset.theme = t;
     d.dataset.mode = t;
   })();
@@ -25,7 +25,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-192.png">
-<link rel="stylesheet" href="style.css?v=c9f782a5">
+<link rel="stylesheet" href="style.css?v=644f2816">
 </head>
 <body>
 <!-- Biểu tượng chung của dòng ứng dụng Aventador: lục giác + chữ Y (gợi đèn pha Aventador).
@@ -167,15 +167,11 @@
     </div>
   </div>
   <p>Công cụ hỗ trợ tra cứu, không thay thế văn bản gốc. Khi kết luận giám định, đối chiếu Thông tư 22/2019/TT-BYT (hiệu lực từ 01/11/2019).</p>
-  <p class="visits" id="visits" hidden>
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.8"/></svg>
-    <span>Đã có <b id="visitsNum">—</b> lượt truy cập</span>
-  </p>
 </footer>
 
 <div id="toast" role="status" aria-live="polite" hidden></div>
 
-<script src="app.js?v=c9f782a5" defer></script>
+<script src="app.js?v=644f2816" defer></script>
 <!-- Thống kê lượt truy cập (GoatCounter): không cookie, không gửi từ khóa tra cứu (phần sau dấu #) -->
 <script data-goatcounter="https://tracuuttct.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
